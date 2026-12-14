@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | SDF104 Object-Oriented Programming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Butterfly Animation Canvas Container -->
+  <div id="butterfly-layer" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#hero" class="brand">
+        <span class="brand-icon">🦋</span>
+        <span class="brand-text">Aether<span class="accent">Dev</span></span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <div class="nav-controls">
+          <button id="toggle-butterflies" class="btn-chip" title="Toggle Butterfly Swarm">
+            🦋 <span id="butterfly-status">On</span>
+          </button>
+          <button id="toggle-theme" class="btn-chip" title="Switch Purple Shade">
+            🎨 <span id="theme-label">Midnight</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">AISAT College Dasmariñas • SDF104 Final Project</div>
+          <h1>
+            Hi, I'm <span id="student-name" class="gradient-text">Your Name</span>
+            <button id="edit-name-btn" class="btn-inline-edit" title="Edit Display Name">✏️ Edit Name</button>
+          </h1>
+          <p class="hero-subtitle">
+            Computer Science Student &amp; Aspiring Software Developer crafting clean, modular, and object-oriented web experiences.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+            <button id="open-oop-modal" class="btn btn-secondary">Inspect OOP Architecture</button>
+          </div>
+          <p class="interaction-hint">
+            ✨ <strong>Tip:</strong> Move your cursor to guide the butterflies, or click anywhere on the background to summon more!
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glass-card profile-card">
+            <div class="avatar-ring">
+              <div class="avatar-placeholder">🦋</div>
+            </div>
+            <h3>Object-Oriented Portfolio</h3>
+            <p class="muted">Built with Modular ES6 Classes, CSS3 Keyframes &amp; Responsive Grid</p>
+            <div class="stats-row">
+              <div class="stat">
+                <span class="stat-num" id="butterfly-counter">14</span>
+                <span class="stat-label">Active Butterflies</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num">3</span>
+                <span class="stat-label">Core OOP Classes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">01 / Who I Am</span>
+          <h2>About Me</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-bio">
+            <h3>Passionate About Logic &amp; Visual Craft</h3>
+            <p>
+              I am an undergraduate Computer Science student at <strong>AISAT College Dasmariñas</strong> currently taking <strong>SDF104: Object-Oriented Programming</strong>. I enjoy turning structured programming principles—encapsulation, modularity, and clean state management—into interactive applications.
+            </p>
+            <p>
+              Whether designing backend logic or animating particle systems on the frontend, my goal is to write readable, maintainable code that feels alive to the user.
+            </p>
+          </div>
+
+          <div class="glass-card about-timeline">
+            <h3>Academic &amp; Personal Milestones</h3>
+            <ul class="timeline-list">
+              <li>
+                <span class="timeline-dot"></span>
+                <div>
+                  <strong>SDF104: Object-Oriented Programming</strong>
+                  <p class="muted">Designed and engineered a custom OOP-driven portfolio website with interactive animations.</p>
+                </div>
+              </li>
+              <li>
+                <span class="timeline-dot"></span>
+                <div>
+                  <strong>Web Development &amp; UI Systems</strong>
+                  <p class="muted">Built responsive layouts using semantic HTML5, modern CSS Grid/Flexbox, and vanilla JavaScript.</p>
+                </div>
+              </li>
+              <li>
+                <span class="timeline-dot"></span>
+                <div>
+                  <strong>Software Problem Solving</strong>
+                  <p class="muted">Practicing clean class hierarchies, event-driven architecture, and reusable code modules.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">02 / Capabilities</span>
+          <h2>Technical Skills</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Skill Categories">
+          <button class="filter-btn active" data-skill-filter="all">All Skills</button>
+          <button class="filter-btn" data-skill-filter="oop">OOP &amp; Languages</button>
+          <button class="filter-btn" data-skill-filter="web">Frontend &amp; UI</button>
+          <button class="filter-btn" data-skill-filter="tools">Tools &amp; Workflow</button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <div class="glass-card skill-card" data-category="oop">
+            <div class="skill-top">
+              <h3>Java &amp; OOP Concepts</h3>
+              <span class="skill-pct">90%</span>
+            </div>
+            <p class="muted">Classes, Objects, Encapsulation, Inheritance, Polymorphism</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+          </div>
+
+          <div class="glass-card skill-card" data-category="oop">
+            <div class="skill-top">
+              <h3>JavaScript (ES6+)</h3>
+              <span class="skill-pct">88%</span>
+            </div>
+            <p class="muted">DOM Manipulation, Class Architecture, Animation Loops, Events</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 88%"></div></div>
+          </div>
+
+          <div class="glass-card skill-card" data-category="web">
+            <div class="skill-top">
+              <h3>HTML5 &amp; Semantic Markup</h3>
+              <span class="skill-pct">95%</span>
+            </div>
+            <p class="muted">Accessible structure, forms, SEO-ready layout hierarchy</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 95%"></div></div>
+          </div>
+
+          <div class="glass-card skill-card" data-category="web">
+            <div class="skill-top">
+              <h3>CSS3 &amp; Keyframe Motion</h3>
+              <span class="skill-pct">92%</span>
+            </div>
+            <p class="muted">Custom properties, Glassmorphism, 3D transforms, Responsive Grid</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 92%"></div></div>
+          </div>
+
+          <div class="glass-card skill-card" data-category="tools">
+            <div class="skill-top">
+              <h3>Git &amp; GitHub</h3>
+              <span class="skill-pct">85%</span>
+            </div>
+            <p class="muted">Version control, repository management, GitHub Pages deployment</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+          </div>
+
+          <div class="glass-card skill-card" data-category="tools">
+            <div class="skill-top">
+              <h3>UI/UX Prototyping</h3>
+              <span class="skill-pct">82%</span>
+            </div>
+            <p class="muted">Color theory, typography pairing, interactive wireframing</p>
+            <div class="progress-bar"><div class="progress-fill" style="width: 82%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Achievements Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">03 / Showcase</span>
+          <h2>Projects &amp; Achievements</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Project Categories">
+          <button class="filter-btn active" data-project-filter="all">All</button>
+          <button class="filter-btn" data-project-filter="oop">OOP Systems</button>
+          <button class="filter-btn" data-project-filter="web">Web Apps</button>
+          <button class="filter-btn" data-project-filter="achievement">Achievements</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="glass-card project-card" data-project-category="oop">
+            <span class="project-badge">Featured • SDF104</span>
+            <h3>Butterfly Particle Engine</h3>
+            <p class="muted">
+              An object-oriented animation system where every butterfly is an independent instance with position vectors, wing-flap speed, and cursor attraction physics.
+            </p>
+            <div class="tag-list">
+              <span>ES6 Classes</span><span>SVG</span><span>Physics Loop</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card" data-project-category="oop">
+            <span class="project-badge">OOP Application</span>
+            <h3>Student Record Management System</h3>
+            <p class="muted">
+              Console and GUI application demonstrating encapsulation, inheritance, and file persistence for managing student grades and enrollments.
+            </p>
+            <div class="tag-list">
+              <span>Java</span><span>Encapsulation</span><span>File I/O</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card" data-project-category="web">
+            <span class="project-badge">Web Development</span>
+            <h3>Dynamic Task &amp; Study Tracker</h3>
+            <p class="muted">
+              Interactive browser application with category filtering, priority sorting, and local storage persistence for academic deadlines.
+            </p>
+            <div class="tag-list">
+              <span>HTML5</span><span>CSS Grid</span><span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="glass-card project-card" data-project-category="achievement">
+            <span class="project-badge">Achievement</span>
+            <h3>AISAT Computer Science Showcase</h3>
+            <p class="muted">
+              Recognized for clean code organization, responsive UI design, and original interactive animations in Object-Oriented Programming.
+            </p>
+            <div class="tag-list">
+              <span>UI/UX</span><span>Clean Code</span><span>AISAT</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">04 / Get In Touch</span>
+          <h2>Contact Information</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info">
+            <h3>Let's Connect</h3>
+            <p class="muted">
+              Feel free to reach out for project collaborations, code reviews, or academic inquiries.
+            </p>
+
+            <div class="contact-items">
+              <div class="contact-item">
+                <span>📧</span>
+                <div>
+                  <strong>Email</strong>
+                  <p id="email-text">student.dev@aisat.edu.ph</p>
+                </div>
+                <button class="btn-chip" id="copy-email-btn">Copy</button>
+              </div>
+
+              <div class="contact-item">
+                <span>📍</span>
+                <div>
+                  <strong>Location</strong>
+                  <p>Dasmariñas, Cavite, Philippines</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <span>💻</span>
+                <div>
+                  <strong>GitHub</strong>
+                  <p>github.com/yourusername</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form class="glass-card contact-form" id="contact-form" novalidate>
+            <h3>Send a Message</h3>
+            <div class="form-group">
+              <label for="sender-name">Your Name</label>
+              <input type="text" id="sender-name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-email">Email Address</label>
+              <input type="email" id="sender-email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">Send Message 🦋</button>
+            <p id="form-feedback" class="form-feedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Designed &amp; Coded for <strong>SDF104: Object-Oriented Programming</strong> • AISAT College Dasmariñas</p>
+    </div>
+  </footer>
+
+  <!-- OOP Architecture Modal (Great for Video Walkthrough!) -->
+  <div class="modal-backdrop" id="oop-modal" aria-hidden="true">
+    <div class="glass-card modal-box" role="dialog" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">🦋 How This Portfolio Uses OOP</h3>
+        <button class="btn-chip" id="close-oop-modal" aria-label="Close Modal">✕</button>
+      </div>
+      <p class="muted">
+        To meet the <strong>SDF104 Object-Oriented Programming</strong> rubric, the interactive logic in <code>script.js</code> is encapsulated into three modular ES6 classes:
+      </p>
+      <ul class="oop-breakdown">
+        <li>
+          <strong>1. <code>class Butterfly</code> (Entity / Model):</strong> Stores private-style properties (<code>x</code>, <code>y</code>, <code>vx</code>, <code>vy</code>, <code>scale</code>, <code>hue</code>), builds its own 3D-animated SVG DOM node, and updates its own coordinates each frame.
+        </li>
+        <li>
+          <strong>2. <code>class ButterflySystem</code> (Manager / Controller):</strong> Manages the array of <code>Butterfly</code> instances, handles mouse attraction forces, spawns new butterflies on background clicks, and runs the <code>requestAnimationFrame</code> loop.
+        </li>
+        <li>
+          <strong>3. <code>class PortfolioUI</code> (View / Interaction Controller):</strong> Encapsulates skill &amp; project category filters, theme switching, live name editing, form validation, and modal state.
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
